@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe7f1">
+  <title>A Little Surprise for Gulam Mohammad</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      color: #58334b;
+      background:
+        radial-gradient(circle at 12% 18%, #fff 0 5px, transparent 6px),
+        radial-gradient(circle at 88% 78%, #fff 0 6px, transparent 7px),
+        linear-gradient(135deg, #ffeaf3, #f5eaff 55%, #e8f5ff);
+      padding: 20px;
+    }
+    .card {
+      position: relative;
+      width: min(100%, 440px);
+      padding: 34px 24px 30px;
+      text-align: center;
+      border: 3px solid #fff;
+      border-radius: 30px;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 18px 50px rgba(155, 91, 133, .18);
+    }
+    .sticker { font-size: 54px; line-height: 1.2; }
+    .mini { font-size: 28px; margin: 12px 0 4px; }
+    h1 {
+      margin: 12px 0;
+      color: #d94f91;
+      font-size: clamp(27px, 7vw, 36px);
+      line-height: 1.15;
+    }
+    p { font-size: 17px; line-height: 1.55; margin: 10px 0 22px; }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 27px;
+      min-width: 112px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(80, 40, 70, .12);
+      transition: transform .15s ease;
+    }
+    button:active { transform: translateY(3px); box-shadow: none; }
+    #yesBtn { color: white; background: #ed68a6; }
+    #noBtn { color: #744c71; background: #eee3f7; }
+    #message {
+      min-height: 28px;
+      margin: 18px 0 0;
+      color: #c04483;
+      font-weight: 700;
+    }
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      opacity: .75;
+      animation: floatUp linear forwards;
+    }
+    @keyframes floatUp {
+      to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+    }
+    .hidden { display: none; }
+    .next {
+      margin-top: 12px;
+      color: white;
+      background: #8b78d8;
+    }
+    .tiny-note { font-size: 12px; color: #96778f; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="sticker" aria-hidden="true">🐻💗🎁</div>
+    <div class="mini" aria-hidden="true">✨ A tiny question for you ✨</div>
+    <h1>Gulam Mohammad!</h1>
+    <p id="intro">Someone has prepared a little surprise for you.<br>Are you ready to unlock it?</p>
+
+    <div class="buttons" id="choiceButtons">
+      <button id="yesBtn">YES! 🎉</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <section id="reveal" class="hidden">
+      <div class="sticker" aria-hidden="true">🥳🎂💝</div>
+      <h1>Yaaay! You said YES!</h1>
+      <p>Excellent choice, Gulam Mohammad!<br>Your birthday surprise adventure is officially unlocked. 😎</p>
+      <button class="next" onclick="alert('Next page coming soon! We will add your birthday memories here.')">Continue to the surprise ➜</button>
+    </section>
+
+    <div class="tiny-note">Made with lots of love, laughter &amp; extra sprinkles 💕</div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const reveal = document.getElementById('reveal');
+    const intro = document.getElementById('intro');
+    const choiceButtons = document.getElementById('choiceButtons');
+
+    const funnyReplies = [
+      "Are you sure? The teddy bear is already dressed for the party! 🐻",
+      "Wrong button, Gulam Mohammad! The surprise is getting impatient. 😂",
+      "NO? Hmm... this button seems suspicious. Try YES! 😜",
+      "The cake says you must press YES. 🍰"
+    ];
+    let noCount = 0;
+
+    noBtn.addEventListener('click', () => {
+      message.textContent = funnyReplies[noCount % funnyReplies.length];
+      noCount++;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      choiceButtons.classList.add('hidden');
+      intro.classList.add('hidden');
+      message.textContent = '';
+      reveal.classList.remove('hidden');
+      launchHearts();
+    });
+
+    function launchHearts() {
+      const symbols = ['💗', '💖', '💕', '✨', '🎉'];
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (18 + Math.random() * 22) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6500);
+      }
+    }
+  </script>
+</body>
+</html>
